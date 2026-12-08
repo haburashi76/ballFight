@@ -65,7 +65,6 @@ class BallFightApplication : Application() {
 
     private fun updateFiles() {
         val ballFiles = getBallFiles()
-        if (ballFiles.isEmpty()) return
 
         val updated = arrayListOf<File>()
 
@@ -98,6 +97,8 @@ class BallFightApplication : Application() {
                 }
             }
         }
+
+        if (getBallFiles().isEmpty()) return
 
         println("Updated abilities(${updated.count()}): ")
 

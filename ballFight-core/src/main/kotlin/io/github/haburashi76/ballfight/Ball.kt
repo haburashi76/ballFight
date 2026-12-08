@@ -37,7 +37,7 @@ class Ball {
     var velocity: Vector? = null
 
     val isAlive: Boolean
-        get() { return health >= 0 }
+        get() { return health > 0 }
 
     val buffMap = mutableMapOf<String, Long>()
 

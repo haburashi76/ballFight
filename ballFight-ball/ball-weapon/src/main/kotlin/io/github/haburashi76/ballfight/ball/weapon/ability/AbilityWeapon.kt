@@ -21,8 +21,6 @@ class AbilityWeapon: PassiveAbility(), WeaponAbility {
             400.0,
             30.0
         )
-
-
     }
 
     override fun onWeaponHit(hit: Ball) {
