@@ -6,7 +6,7 @@ import io.github.haburashi76.ballfight.MatchLike
 interface Event {
     fun callEvent(match: MatchLike): Boolean {
         try {
-            match.balls.toList().forEach { ball ->
+            match.balls.forEach { ball ->
                 ball.concept.abilities.forEach { ability ->
                     val methods = ability::class.java.declaredMethods
                         .filter { it.isAnnotationPresent(EventHandler::class.java) }
