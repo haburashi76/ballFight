@@ -1,10 +1,10 @@
 package io.github.haburashi76.ballfight.events
 
-import io.github.haburashi76.ballfight.Ball
+import io.github.haburashi76.ballfight.BallLike
 
 class BallHealEvent(
-    override val ball: Ball,
-    val healer: Ball?,
+    override val ball: BallLike,
+    val healer: BallLike?,
     var amount: Int
 ): BallEvent, Cancellable {
     override var isCancelled: Boolean = false

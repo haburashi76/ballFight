@@ -6,28 +6,32 @@ import io.github.haburashi76.ballfight.tick.TickManager
 import io.github.haburashi76.ballfight.utils.Vector
 import io.github.haburashi76.ballfight.utils.minus
 import io.github.haburashi76.ballfight.utils.plus
+import io.github.haburashi76.ballfight.view.BattleScene
+import javafx.scene.layout.Pane
+import javafx.scene.shape.Circle
 import kotlin.math.sqrt
 
 
-class Match(val balls: Pair<Ball, Ball>) {
-    var isRunning = false
-        private set
+class Match(override val balls: List<Ball>): MatchLike {
+    override var isRunning = false
 
-    var winner: Ball? = null
+    override val ballViews: Map<out BallLike, Circle>
+        get() = BattleScene.ballViews
 
-    fun start() {
+    override fun start() {
         isRunning = true
         MatchStartEvent(this).callEvent(this)
     }
-    fun stop() {
+
+    override fun stop() {
         isRunning = false
     }
 
     private var lastCollide = 0L
 
-    fun checkBallCollisions() {
-        val first = balls.first
-        val second = balls.second
+    override fun checkBallCollisions() {
+        val first = balls[0]
+        val second = balls[1]
 
         if (!first.isAlive || !second.isAlive) return
 
@@ -100,7 +104,6 @@ class Match(val balls: Pair<Ball, Ball>) {
         val relativeY =
             first.velocity!!.y -
                     second.velocity!!.y
-
 
         val relativeSpeed =
             relativeX * normalX +

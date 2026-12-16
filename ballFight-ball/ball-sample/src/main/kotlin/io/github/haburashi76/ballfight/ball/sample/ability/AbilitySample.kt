@@ -1,9 +1,8 @@
 package io.github.haburashi76.ballfight.ball.sample.ability
 
-import io.github.haburashi76.ballfight.Ball
+import io.github.haburashi76.ballfight.BallLike
 import io.github.haburashi76.ballfight.ability.PassiveAbility
 import io.github.haburashi76.ballfight.events.BallCollideByBallEvent
-import io.github.haburashi76.ballfight.events.BallDamageEvent
 import io.github.haburashi76.ballfight.events.EventHandler
 import io.github.haburashi76.ballfight.events.EventReceiver
 
@@ -17,7 +16,7 @@ class AbilitySample: PassiveAbility() {
     }
 }
 class BallCollideByBallReceiver: EventReceiver<BallCollideByBallEvent> {
-    override fun getReceiver(event: BallCollideByBallEvent): Ball {
+    override fun getReceiver(event: BallCollideByBallEvent): BallLike {
         return event.ball
     }
 }

@@ -12,7 +12,7 @@ abstract class BallConcept {
 
     var movementSpeed = 100.0
 
-    lateinit var ball: Ball
+    lateinit var ball: BallLike
         private set
 
     var maxHealth = 100
@@ -21,6 +21,13 @@ abstract class BallConcept {
 
     internal fun createBallInstance(): Ball {
         return Ball().apply {
+            initConcept(this@BallConcept)
+            ball = this
+        }
+    }
+
+    internal fun createBossBallInstance(type: BossMatchBall.BossMatchBallType): BossMatchBall {
+        return BossMatchBall(type).apply {
             initConcept(this@BallConcept)
             ball = this
         }

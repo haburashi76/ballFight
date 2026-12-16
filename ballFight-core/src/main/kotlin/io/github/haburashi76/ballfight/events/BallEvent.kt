@@ -1,7 +1,7 @@
 package io.github.haburashi76.ballfight.events
 
-import io.github.haburashi76.ballfight.Ball
+import io.github.haburashi76.ballfight.BallLike
 
 interface BallEvent: Event {
-    val ball: Ball
+    val ball: BallLike
 }

@@ -47,7 +47,7 @@ class BallSelectMenu(
                 ?: return@setOnAction
 
 
-            val match = Match(createBall(first) to createBall(second))
+            val match = Match(listOf(createBall(first), createBall(second)))
 
             stage.scene =
                 Scene(

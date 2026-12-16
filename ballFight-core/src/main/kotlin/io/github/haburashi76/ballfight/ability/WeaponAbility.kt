@@ -1,7 +1,6 @@
 package io.github.haburashi76.ballfight.ability
 
-import io.github.haburashi76.ballfight.Ball
-import io.github.haburashi76.ballfight.view.BattleScene.Companion.ballViews
+import io.github.haburashi76.ballfight.BallLike
 import javafx.scene.paint.ImagePattern
 import javafx.scene.paint.Paint
 import javafx.scene.shape.Rectangle
@@ -10,10 +9,10 @@ import javafx.scene.transform.Rotate
 
 interface WeaponAbility {
     var weapon: Weapon?
-    fun onWeaponHit(hit: Ball)
+    fun onWeaponHit(hit: BallLike)
 }
 class Weapon(
-    val ball: Ball,
+    val ball: BallLike,
     val ability: WeaponAbility,
     val paint: Paint,
     height: Double,
@@ -21,7 +20,7 @@ class Weapon(
     initialRotate: Double = 0.0,
     var speed: Double = 240.0
 ) {
-    var hit: Ball? = null
+    var hit: MutableSet<BallLike> = mutableSetOf()
 
     var height = height
         set(value) {
@@ -65,21 +64,30 @@ class Weapon(
 
         val check = checkHit()
 
-        if (check) {
-            if (hit == null) {
-                hit = ball.opposite!!
-                if (hit!!.buffMap["disappear"] == null && ball.buffMap["disappear"] == null) {
-                    ability.onWeaponHit(hit!!)
+        check.forEach {
+            if (it !in hit) {
+                hit += it
+                if (it.buffMap["disappear"] == null && ball.buffMap["disappear"] == null) {
+                    ability.onWeaponHit(it)
                 }
             }
-        } else {
-            hit = null
+        }
+        val remove = mutableListOf<BallLike>()
+        hit.forEach {
+            if (it !in check) {
+                remove += it
+            }
+        }
+        remove.forEach {
+            hit -= it
         }
     }
 
-    private fun checkHit(): Boolean {
-        val intersection = Shape.intersect(rectangle, ballViews[ball.opposite])
-        return intersection.boundsInLocal.width > 0 &&
-                intersection.boundsInLocal.height > 0
+    private fun checkHit(): List<BallLike> {
+        val intersections = ball.enemy.map {
+            it to Shape.intersect(rectangle, ball.match!!.ballViews[it])
+        }
+        return intersections.filter { it.second.boundsInLocal.width > 0 &&
+                it.second.boundsInLocal.height > 0 }.map { it.first }
     }
 }

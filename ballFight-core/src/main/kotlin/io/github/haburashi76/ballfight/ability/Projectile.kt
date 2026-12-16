@@ -1,13 +1,12 @@
 package io.github.haburashi76.ballfight.ability
 
-import io.github.haburashi76.ballfight.Ball
+import io.github.haburashi76.ballfight.BallLike
+import io.github.haburashi76.ballfight.Match
 import io.github.haburashi76.ballfight.utils.Vector
 import io.github.haburashi76.ballfight.utils.div
 import io.github.haburashi76.ballfight.utils.times
 import io.github.haburashi76.ballfight.view.BattleScene
-import io.github.haburashi76.ballfight.view.BattleScene.Companion.currentFPS
-import io.github.haburashi76.ballfight.view.BattleScene.Companion.projectileShapes
-import javafx.application.Platform
+import io.github.haburashi76.ballfight.view.BossBattleScene
 import javafx.scene.paint.Paint
 
 abstract class Projectile(val range: Double) {
@@ -15,7 +14,7 @@ abstract class Projectile(val range: Double) {
 
     abstract val strokeWidth: Double
 
-    lateinit var shooter: Ball
+    lateinit var shooter: BallLike
 
     var hitRange = 10.0
 
@@ -33,14 +32,14 @@ abstract class Projectile(val range: Double) {
         private set
 
     val shape
-        get() = projectileShapes[this]
+        get() = if (shooter.match is Match) BattleScene.projectileShapes[this] else BossBattleScene.projectileShapes[this]
 
     internal fun init(location: Vector) {
         this.location = location
     }
 
-    open fun hittable(): Ball? {
-        return shooter.opposite
+    open fun hittable(): List<BallLike> {
+        return shooter.enemy.filter { it.isAlive }
     }
 
     internal fun update() {
@@ -48,6 +47,8 @@ abstract class Projectile(val range: Double) {
             remove()
             return
         }
+
+        val currentFPS = if (shooter.match is Match) BattleScene.currentFPS else BossBattleScene.currentFPS
 
         if (velocity.length == 0.0) {
             remove()
@@ -82,18 +83,25 @@ abstract class Projectile(val range: Double) {
 
         val hit = hitCheck()
 
-        if (hit != null) {
-            onHit(hit)
+        if (hit.isNotEmpty()) {
+            hit.forEach {
+                onHit(it)
+            }
         }
     }
 
-    private fun hitCheck(): HitResult? {
-        val hittable = hittable()?: return null
-        val distance = hittable.location?.distance(location)?: return null
-        if (distance <= 50.0 + hitRange && hittable.buffMap["disappear"] == null) {
-            return HitResult(hittable)
+    private fun hitCheck(): List<HitResult> {
+        val hittable = hittable()
+
+        val hit = mutableListOf<HitResult>()
+
+        hittable.forEach {
+            val distance = it.location?.distance(location) ?: return@forEach
+            if (distance <= it.radius + hitRange && it.buffMap["disappear"] == null) {
+                hit.add(HitResult(it))
+            }
         }
-        return null
+        return hit
     }
 
     protected open fun onMove(movement: Movement) {}
@@ -112,5 +120,5 @@ abstract class Projectile(val range: Double) {
 
     class Movement(val from: Vector, val to: Vector)
 
-    class HitResult(val hitBalls: Ball)
+    class HitResult(val hitBalls: BallLike)
 }

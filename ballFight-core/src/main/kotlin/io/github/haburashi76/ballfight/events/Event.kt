@@ -1,10 +1,10 @@
 package io.github.haburashi76.ballfight.events
 
-import io.github.haburashi76.ballfight.Match
+import io.github.haburashi76.ballfight.MatchLike
 
 @Suppress("UNCHECKED_CAST")
 interface Event {
-    fun callEvent(match: Match): Boolean {
+    fun callEvent(match: MatchLike): Boolean {
         try {
             match.balls.toList().forEach { ball ->
                 ball.concept.abilities.forEach { ability ->

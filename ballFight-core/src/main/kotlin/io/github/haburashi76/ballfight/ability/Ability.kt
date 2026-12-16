@@ -1,7 +1,7 @@
 package io.github.haburashi76.ballfight.ability
 
-import io.github.haburashi76.ballfight.Ball
 import io.github.haburashi76.ballfight.BallConcept
+import io.github.haburashi76.ballfight.BallLike
 import io.github.haburashi76.ballfight.ability.effect.Effect
 import io.github.haburashi76.ballfight.utils.Vector
 import javafx.scene.media.Media
@@ -13,11 +13,11 @@ abstract class Ability {
 
     lateinit var ballConcept: BallConcept
 
-    lateinit var ball: Ball
+    lateinit var ball: BallLike
 
     internal val progressBars: MutableMap<Pair<KProperty0<Double>, Double>, Color> = mutableMapOf()
 
-    fun initialize(concept: BallConcept, ball: Ball) {
+    fun initialize(concept: BallConcept, ball: BallLike) {
         this.ballConcept = concept
         this.ball = ball
     }

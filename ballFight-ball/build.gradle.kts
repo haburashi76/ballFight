@@ -35,6 +35,20 @@ subprojects {
             archiveVersion = ""
             archiveBaseName = "${project.group}.$projectName"
             from(sourceSets["main"].output)
+            doLast {
+                copy {
+                    println(archiveBaseName.get())
+                    from(layout.buildDirectory.file("libs/${archiveBaseName.get()}.jar"))
+                    into(
+                        project(":ballFight-core")
+                            .layout
+                            .buildDirectory
+                            .dir("classes/kotlin/balls/update")
+                            .get()
+                            .asFile
+                    )
+                }
+            }
         }
         rootProject.tasks {
             register<DefaultTask>(projectName) {

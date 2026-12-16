@@ -38,13 +38,13 @@ class MainMenu(
             app.reload()
         }
 
-        val start = Button("시작하기")
+        val normal = Button("일반 모드")
 
-        start.isFocusTraversable = false
+        normal.isFocusTraversable = false
 
-        start.font = buttonFont
+        normal.font = buttonFont
 
-        start.setOnAction {
+        normal.setOnAction {
             stage.scene =
                 Scene(
                     BallSelectMenu(app, stage),
@@ -52,12 +52,27 @@ class MainMenu(
                 )
         }
 
+        val boss = Button("보스전")
+
+        boss.isFocusTraversable = false
+
+        boss.font = buttonFont
+
+        boss.setOnAction {
+            stage.scene =
+                Scene(
+                    BossBallSelectMenu(app, stage),
+                    960.0, 720.0
+                )
+        }
+
         val menu = VBox(
-            128.0,
-            start,
+            30.0,
+            normal,
+            boss,
             reload
         )
-        menu.alignment = Pos.CENTER
+        menu.alignment = Pos.TOP_CENTER
 
         center = menu
     }

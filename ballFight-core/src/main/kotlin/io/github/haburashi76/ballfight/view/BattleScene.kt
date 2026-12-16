@@ -2,6 +2,7 @@ package io.github.haburashi76.ballfight.view
 
 import io.github.haburashi76.ballfight.Ball
 import io.github.haburashi76.ballfight.BallFightApplication
+import io.github.haburashi76.ballfight.BallLike
 import io.github.haburashi76.ballfight.Match
 import io.github.haburashi76.ballfight.ability.*
 import io.github.haburashi76.ballfight.ability.effect.Effect
@@ -63,7 +64,6 @@ class BattleScene(
         val projectileShapes = ConcurrentHashMap<Projectile, Shape>()
 
         val ballViews = ConcurrentHashMap<Ball, Circle>()
-
     }
 
     private var accumulatedFrame = 0L
@@ -128,13 +128,13 @@ class BattleScene(
         isVisible = false
     }
 
-    private val healthLabels = mutableMapOf<Ball, Label>()
+    private val healthLabels = mutableMapOf<BallLike, Label>()
 
-    private val healthBars = mutableMapOf<Ball, ProgressBar>()
+    private val healthBars = mutableMapOf<BallLike, ProgressBar>()
 
-    private val cooldownProgressBar = mutableMapOf<Ball, MutableMap<ProgressBar, ActiveAbility>>()
+    private val cooldownProgressBar = mutableMapOf<BallLike, MutableMap<ProgressBar, ActiveAbility>>()
 
-    private val additionalProgressBar = mutableMapOf<Ball, MutableMap<ProgressBar, Pair<KProperty0<Double>, Double>>>()
+    private val additionalProgressBar = mutableMapOf<BallLike, MutableMap<ProgressBar, Pair<KProperty0<Double>, Double>>>()
 
     private val animationTimer = object : AnimationTimer() {
         override fun handle(now: Long) {
@@ -254,12 +254,12 @@ class BattleScene(
 
         createInfoPane(
             leftPane,
-            match.balls.first
+            match.balls[0]
         )
 
         createInfoPane(
             rightPane,
-            match.balls.second
+            match.balls[1]
         )
 
         root.children.addAll(
@@ -623,7 +623,7 @@ class BattleScene(
 
     private fun createInfoPane(
         pane: VBox,
-        ball: Ball,
+        ball: BallLike,
     ) {
         pane.apply {
             prefWidth = INFO_WIDTH

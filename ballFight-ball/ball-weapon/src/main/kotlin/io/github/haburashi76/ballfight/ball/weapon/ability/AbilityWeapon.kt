@@ -1,6 +1,6 @@
 package io.github.haburashi76.ballfight.ball.weapon.ability
 
-import io.github.haburashi76.ballfight.Ball
+import io.github.haburashi76.ballfight.BallLike
 import io.github.haburashi76.ballfight.ability.PassiveAbility
 import io.github.haburashi76.ballfight.ability.Weapon
 import io.github.haburashi76.ballfight.ability.WeaponAbility
@@ -23,7 +23,7 @@ class AbilityWeapon: PassiveAbility(), WeaponAbility {
         )
     }
 
-    override fun onWeaponHit(hit: Ball) {
+    override fun onWeaponHit(hit: BallLike) {
         hit.damage(5, ball)
         playEffect(Effect.SHAKE, ball.location!!)
     }
