@@ -173,7 +173,7 @@ class BattleScene(
                 currentFPS = accumulatedFrame / (lastTime.toDouble()/1000000000.0)
 
                 match.checkBallCollisions()
-                match.balls.toList().forEach {
+                match.balls.forEach {
                     if (it.buffMap["disappear"] == null) {
                         it.move()
                     }
@@ -183,7 +183,7 @@ class BattleScene(
                 updateProjectile()
                 updateProjectileView()
                 checkBalls()
-                match.balls.toList().forEach { ballViews[it]?.toFront() }
+                match.balls.forEach { ballViews[it]?.toFront() }
                 EffectManager.effects.forEach { effect -> effect.obj?.toFront() }
 
                 accumulatedFrame += 1L
@@ -295,14 +295,14 @@ class BattleScene(
         updateBallViews()
         updateWeapons()
         startCountdown()
-        match.balls.toList().forEach { ballViews[it]?.toFront() }
+        match.balls.forEach { ballViews[it]?.toFront() }
         EffectManager.effects.forEach { effect -> effect.obj?.toFront() }
 
         animationTimer.start()
     }
 
     private fun ballEffect() {
-        match.balls.toList().forEach { ball ->
+        match.balls.forEach { ball ->
             if (Random.nextDouble() < 0.1) {
                 if (ball.buffMap["vaporeon"] != null) {
                     val loc = ball.location!!.clone().apply {
@@ -348,7 +348,7 @@ class BattleScene(
     }
 
     private fun updateWeapons() {
-        match.balls.toList().forEach { ball ->
+        match.balls.forEach { ball ->
             ball.concept.abilities.filterIsInstance<WeaponAbility>().forEach { ability ->
                 ability.weapon!!.rectangle.isVisible = ball.buffMap["disappear"] == null
                 ability.weapon!!.update()
@@ -357,7 +357,7 @@ class BattleScene(
     }
 
     private fun updateBalls() {
-        match.balls.toList().forEach { ball ->
+        match.balls.forEach { ball ->
             ball.concept.abilities.forEach { ability ->
                 if (ability is ActiveAbility) {
                     if (ball.buffMap["disappear"] == null) {
@@ -429,7 +429,7 @@ class BattleScene(
     }
 
     private fun createBallViews() {
-        match.balls.toList().forEachIndexed { _, ball ->
+        match.balls.forEachIndexed { _, ball ->
 
             val circle = Circle(
                 BALL_RADIUS
@@ -456,7 +456,7 @@ class BattleScene(
     }
 
     private fun prepareBattle() {
-        match.balls.toList().forEachIndexed { index, ball ->
+        match.balls.forEachIndexed { index, ball ->
 
             ball.setUp(match)
 
@@ -555,7 +555,7 @@ class BattleScene(
     }
 
     private fun updateBallViews() {
-        match.balls.toList().forEach { ball ->
+        match.balls.forEach { ball ->
             if (ball.buffMap["disappear"] == null) {
                 ballViews[ball]?.isVisible = true
                 val circle =
@@ -739,8 +739,8 @@ class BattleScene(
     }
 
     private fun checkBalls() {
-        if (match.balls.toList().any { it.health <= 0 }) {
-            val winner = match.balls.toList().filter { it.health > 0 }
+        if (match.balls.any { it.health <= 0 }) {
+            val winner = match.balls.filter { it.health > 0 }
             if (winner.isNotEmpty()) {
                 completeMatch(winner.single())
             } else {
