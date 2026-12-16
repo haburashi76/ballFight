@@ -72,22 +72,26 @@ class Weapon(
                 }
             }
         }
-        val remove = mutableListOf<BallLike>()
-        hit.forEach {
-            if (it !in check) {
-                remove += it
+        val iterator = hit.iterator()
+        while (iterator.hasNext()) {
+            if (iterator.next() !in check) {
+                iterator.remove()
             }
-        }
-        remove.forEach {
-            hit -= it
         }
     }
 
     private fun checkHit(): List<BallLike> {
-        val intersections = ball.enemy.map {
-            it to Shape.intersect(rectangle, ball.match!!.ballViews[it])
+        val match = ball.match ?: return emptyList()
+        val result = ArrayList<BallLike>()
+
+        for (enemy in ball.enemy) {
+            val enemyView = match.ballViews[enemy] ?: continue
+            val bounds = Shape.intersect(rectangle, enemyView).boundsInLocal
+            if (bounds.width > 0.0 && bounds.height > 0.0) {
+                result.add(enemy)
+            }
         }
-        return intersections.filter { it.second.boundsInLocal.width > 0 &&
-                it.second.boundsInLocal.height > 0 }.map { it.first }
+
+        return result
     }
 }
